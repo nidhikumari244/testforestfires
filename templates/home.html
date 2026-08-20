@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FWI Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+        .login {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            width: 320px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2c7be5;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1a5fc4;
+        }
+        h2 {
+            text-align: center;
+            color: #2c7be5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login">
+
+        <h1>FWI Prediction</h1>
+
+        <form action="{{ url_for('predict_datapoint') }}" method="post">
+
+            <input type="text" name="Temperature" placeholder="Temperature" required>
+            <br><br>
+
+            <input type="text" name="RH" placeholder="RH" required>
+            <br><br>
+
+            <input type="text" name="Ws" placeholder="Ws" required>
+            <br><br>
+
+            <input type="text" name="Rain" placeholder="Rain" required>
+            <br><br>
+
+            <input type="text" name="FFMC" placeholder="FFMC" required>
+            <br><br>
+
+            <input type="text" name="DMC" placeholder="DMC" required>
+            <br><br>
+
+            <input type="text" name="ISI" placeholder="ISI" required>
+            <br><br>
+
+            <input type="text" name="Classes" placeholder="Classes" required>
+            <br><br>
+
+            <input type="text" name="Region" placeholder="Region" required>
+            <br><br>
+
+            <button type="submit">
+                Predict
+            </button>
+
+        </form>
+
+        {% if results is defined %}
+            <h2>
+                The FWI prediction is: {{ results }}
+            </h2>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
